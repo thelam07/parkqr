@@ -88,8 +88,8 @@
       '<div class="muted qr-sun">' + svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>') + 'Tăng độ sáng màn hình để quét nhanh hơn</div></div>';
     if (me.inside) {
       const i = me.inside;
-      h += '<div class="card tint"><div class="qr-lbl">Xe của bạn đang trong bãi</div><div class="big">Gợi ý: Khu ' + esc(i.zone) + '</div>' +
-        '<div class="muted">Gửi lúc ' + f.time(i.tIn) + ' · đã gửi <span id="qr-since">' + since(i.tIn) + '</span></div>' +
+      h += '<div class="card tint"><div class="qr-lbl">Xe của bạn đang trong bãi</div><div class="big">Vào lúc ' + f.time(i.tIn) + '</div>' +
+        '<div class="muted">Đã gửi <span id="qr-since">' + since(i.tIn) + '</span></div>' +
         '</div>';
     } else {
       h += '<div class="card"><div class="h">Bạn chưa gửi xe</div><div class="muted">Quét mã ở cổng vào để gửi xe. Bãi đang còn ' + totalFree + ' chỗ.</div></div>';
@@ -140,7 +140,7 @@
     const cards = S.zones.map(z => {
       const l = lvl(z.free);
       return '<button class="card sp-card" data-act="pickZone" data-arg="' + esc(z.id) + '" aria-pressed="' + (z.id === S.sel) + '">' +
-        '<div class="row"><span class="sp-name">Khu ' + esc(z.id) + (mine === z.id ? '<span class="sp-here">Gợi ý cho bạn</span>' : '') +
+        '<div class="row"><span class="sp-name">Khu ' + esc(z.id) + (z.id === best.id && z.free > 0 ? '<span class="sp-here">Còn nhiều chỗ nhất</span>' : '') +
         '</span><span class="sp-free ' + l + '">' + freeTxt(z.free) + '</span></div>' +
         '<div class="bar"><i style="width:' + Math.min(100, z.used / (z.cap || 1) * 100).toFixed(1) + '%;background:var(--' + l + ')"></i></div>' +
         '<div class="muted" style="margin-top:4px">' + z.used + '/' + z.cap + ' xe đang gửi</div></button>';
@@ -149,8 +149,8 @@
       (S.online ? 'Cập nhật theo thời gian thực' : 'Đang kết nối lại…') + ' · ' + f.time(S.zonesAt || Date.now()) + '</p>' +
       cards +
       '<div class="card sp-map"><div class="muted">Sơ đồ minh họa · chạm vào khu để xem đường đi</div>' + map() +
-      '<p class="sp-dir">' + (mine === S.sel ? 'Khu được gợi ý khi bạn vào cổng. ' : '') + esc(DIR[S.sel] || 'Từ cổng đi theo biển chỉ dẫn tới Khu ' + S.sel + '.') + '</p></div>' +
-      (sel && sel.free <= 0 && best.id !== S.sel && mine !== S.sel ? '<p class="muted">Khu ' + esc(S.sel) + ' đã đầy, khu còn nhiều chỗ nhất: <b>Khu ' + esc(best.id) + '</b> (' + best.free + ' chỗ)</p>' : '');
+      '<p class="sp-dir">' + '' + esc(DIR[S.sel] || 'Từ cổng đi theo biển chỉ dẫn tới Khu ' + S.sel + '.') + '</p></div>' +
+      (sel && sel.free <= 0 && best.id !== S.sel ? '<p class="muted">Khu ' + esc(S.sel) + ' đã đầy, khu còn nhiều chỗ nhất: <b>Khu ' + esc(best.id) + '</b> (' + best.free + ' chỗ)</p>' : '');
   }
 
   /* ---------- tab Ví ---------- */
@@ -179,9 +179,9 @@
     const paid = done.reduce((s, h) => s + (h.fee || 0), 0);
     const i = S.me.inside;
     const rows = done.map(h =>
-      '<li><div><div><b>Khu ' + esc(h.zone) + '</b> <span class="muted">(gợi ý)</span></div><div class="muted">' + f.date(h.tIn) + ' · ' + f.time(h.tIn) + ' → ' + f.time(h.tOut) + ' (' + f.dur(h.tOut - h.tIn) + ')</div></div>' +
+      '<li><div><div><b>' + f.date(h.tIn) + '</b></div><div class="muted">' + f.time(h.tIn) + ' → ' + f.time(h.tOut) + ' (' + f.dur(h.tOut - h.tIn) + ')</div></div>' +
       '<div class="hs-r"><div><b>' + f.money(h.fee || 0) + '</b></div><div class="muted">' + esc(f.pay(h.pay)) + '</div></div></li>').join('');
-    return (i ? '<div class="card tint"><b>Đang gửi</b> · gợi ý Khu ' + esc(i.zone) + ' · vào lúc ' + f.time(i.tIn) + '</div>' : '') +
+    return (i ? '<div class="card tint"><b>Đang gửi</b> · vào lúc ' + f.time(i.tIn) + '</div>' : '') +
       '<div class="hs-sum"><div class="card"><span class="muted">Lượt gửi 30 ngày</span><b>' + n30 + '</b></div><div class="card"><span class="muted">Tổng đã trả</span><b>' + f.money(paid) + '</b></div></div>' +
       '<div class="card">' + (rows ? '<ul class="list">' + rows + '</ul>' : '<p class="muted">Chưa có lượt gửi xe nào.</p>') + '</div>' +
       '<p class="muted center">Không còn vé giấy: mọi lượt gửi đều lưu trong app.</p>' +
@@ -245,8 +245,9 @@
       if (d.type === 'in') {
         S.sel = d.zone;
         navigator.vibrate?.([80, 60, 80]);
-        flash({ kind: 'ok', title: 'Đã gửi xe', big: 'Gợi ý: Khu ' + esc(d.zone),
-          lines: ['Vào lúc ' + f.time(d.tIn) + '. Khu này còn nhiều chỗ nhất. Không cần giữ vé giấy.'] });
+        flash({ kind: 'ok', title: 'Đã gửi xe', big: 'Vào lúc ' + f.time(d.tIn),
+          lines: ['<span class="hint">Gợi ý: <b>Khu ' + esc(d.zone) + '</b> đang còn nhiều chỗ nhất.<br>Bạn để xe ở khu nào còn chỗ cũng được.</span>', 'Không cần giữ vé giấy.'],
+          btn: { label: 'Xem chỗ trống', act: 'goSpots' } });
       } else if (d.type === 'out') {
         navigator.vibrate?.(120);
         const how = d.pay === 'pass' ? 'Đã dùng vé tháng, không trừ tiền.'
@@ -309,6 +310,7 @@
   const acts = {
     close, retry: start,
     tab: t => { close(); go(t); },
+    goSpots: () => { close(); go('spots'); },
     findCar: () => { close(); if (S.me?.inside) S.sel = S.me.inside.zone; go('spots'); showMap(); },
     pickZone: (z, el) => { S.sel = z; render(); if (el.tagName === 'BUTTON') showMap(); },
     logout: () => modal('<div class="h">Đăng xuất?</div><p class="muted" style="margin:0">Bạn cần đăng nhập lại để lấy mã QR gửi xe.</p>' +

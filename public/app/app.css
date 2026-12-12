@@ -129,3 +129,5 @@ button:focus-visible,[data-act]:focus-visible,input:focus-visible{outline:3px so
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .sp-map .sp-car.on text{fill:light-dark(#fff,#0b3542)}
 .sp-map{scroll-margin:80px 0 90px}
+
+.hint{display:block;background:#fff4ec;border:1px dashed var(--orange);border-radius:10px;padding:8px 10px;color:#5a3a26;font-size:14px;line-height:1.45}
