@@ -147,7 +147,7 @@ function renderInside() {
       : '<div class="nophoto">Không có ảnh</div>'}</td>
     <td><b>${esc(r.name)}</b><div class="id">${esc(r.studentId)}</div></td>
     <td class="plate">${esc(r.plate)}</td>
-    <td>Khu ${esc(r.zone)} · H${esc(r.row)}</td>
+    <td>Khu ${esc(r.zone)}</td>
     <td>${fmt.time(r.tIn)}${new Date(r.tIn).toDateString() !== new Date().toDateString() ? ' <span class="mono">' + fmt.date(r.tIn) + '</span>' : ''}</td>
     <td class="${now - r.tIn > 12 * 36e5 ? 'long' : ''}">${fmt.dur(now - r.tIn)}</td></tr>`).join('')
     || `<tr><td colspan="6" class="empty">${inside.length ? 'Không có xe khớp bộ lọc' : 'Bãi chưa có xe dùng app'}</td></tr>`;
@@ -173,7 +173,7 @@ async function find() {
   $('#found').innerHTML = found.map((s, i) => `<div class="hit">
       <b>${esc(s.name)}</b><span class="mono">${esc(s.id)} · ${esc(s.plate)}</span>
       ${s.inside
-        ? `<div class="st in-yes">Đang trong bãi: Khu ${esc(s.inside.zone)} · Hàng ${esc(s.inside.row)} · vào ${fmt.time(s.inside.tIn)} (${fmt.dur(Date.now() - s.inside.tIn)})</div>
+        ? `<div class="st in-yes">Đang trong bãi (gợi ý Khu ${esc(s.inside.zone)}) · vào ${fmt.time(s.inside.tIn)} (${fmt.dur(Date.now() - s.inside.tIn)})</div>
            <button class="btn warn" type="button" data-cash="${i}">Cho ra – thu tiền mặt ${fmt.money(FEE)}</button>`
         : '<div class="st in-no">Không có xe trong bãi</div>'}
     </div>`).join('') || '<p class="note">Không tìm thấy sinh viên nào.</p>';
@@ -186,7 +186,7 @@ $('#found').onclick = e => {
   $('#cashInfo').innerHTML = `${r?.photoIn ? `<img class="pic" src="${esc(A.photo(r.photoIn))}" alt="Ảnh lúc xe vào">` : ''}
     <dl><dt>Sinh viên</dt><dd>${esc(s.name)} (${esc(s.id)})</dd>
     <dt>Biển số</dt><dd>${esc(s.plate)}</dd>
-    <dt>Vị trí</dt><dd>Khu ${esc(s.inside.zone)} · Hàng ${esc(s.inside.row)}</dd>
+    <dt>Khu gợi ý</dt><dd>Khu ${esc(s.inside.zone)}</dd>
     <dt>Giờ vào</dt><dd>${fmt.time(s.inside.tIn)} (${fmt.dur(Date.now() - s.inside.tIn)})</dd>
     <dt>Thu</dt><dd>${fmt.money(FEE)} tiền mặt</dd></dl>
     <p class="note">Đối chiếu thẻ sinh viên / giấy tờ xe và biển số trước khi cho ra.</p>`;

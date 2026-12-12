@@ -94,7 +94,7 @@ export function createApp() {
     const r = P.scanIn(req.body?.code, req.body?.photo);
     push.zones();
     push.student(r.student.id, 'in', r);
-    log('info', 'scan_in', r.student.id, `${r.student.name} (${r.student.plate}) vào Khu ${r.zone} · Hàng ${r.row}`);
+    log('info', 'scan_in', r.student.id, `${r.student.name} (${r.student.plate}) vào · gợi ý Khu ${r.zone}`);
     return r;
   }, 'vào')));
   app.post('/api/gate/out', G, wrap(gateErr(req => P.scanOut(req.body?.code), 'ra')));

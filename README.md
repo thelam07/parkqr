@@ -19,7 +19,7 @@ Tài khoản mẫu: `B25DCCC000` … `B25DCCC003`, mật khẩu `123456` (B25DCC
 
 ## Kịch bản demo
 1. Điện thoại đăng nhập app → tab **Mã QR**.
-2. Laptop mở **Trạm cổng** chế độ VÀO, đưa mã vào webcam → cổng báo "Mời vào Khu D · Hàng 4", điện thoại tự hiện "Đã gửi xe".
+2. Laptop mở **Trạm cổng** chế độ VÀO, đưa mã vào webcam → cổng báo "Mời vào · Gợi ý: Khu D" (chỉ gợi ý khu, không gán chỗ), điện thoại tự hiện "Đã gửi xe".
 3. Tab **Chỗ trống** trên điện thoại: số chỗ đổi ngay; bật "Mô phỏng" ở trang quản lý để thấy số liệu chạy.
 4. Cổng chế độ RA, quét lại → bảo vệ so ảnh lúc vào với xe thật → "Cho xe ra" → ví tự trừ 3.000đ, điện thoại báo "Tạm biệt".
 5. Thử sự cố: SV `B25DCCC003` ví không đủ → cổng từ chối → bảo vệ thu tiền mặt.

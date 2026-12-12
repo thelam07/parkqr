@@ -97,7 +97,7 @@ export const scanIn = tx((code, photo) => {
   if (q.open.get(s.id)) throw new AppError('ALREADY_INSIDE', `Xe của ${s.name} đang ở trong bãi.`);
   const z = zones().sort((a, b) => b.free - a.free)[0];
   if (!z || z.free <= 0) throw new AppError('FULL', 'Bãi xe đã đầy.');
-  const row = 1 + Math.floor(Math.random() * 8);
+  const row = 0; // không gán chỗ cụ thể: chỉ gợi ý khu
   const t = Date.now();
   const r = db.prepare('INSERT INTO sessions (student_id, zone, row_no, t_in) VALUES (?, ?, ?, ?)').run(s.id, z.id, row, t);
   const sid = r.lastInsertRowid;

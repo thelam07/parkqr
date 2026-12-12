@@ -101,7 +101,7 @@
     const r = await A.api('POST', '/api/gate/in', { code, photo });
     beep(true); state = 'result';
     render('ok', `<p class="big">MỜI VÀO</p>
-      <p class="big">Khu ${esc(r.zone)} · Hàng ${esc(r.row)}</p>
+      <p class="big">Gợi ý: Khu ${esc(r.zone)}</p>
       <p class="mid">${esc(r.student.name)}</p>
       <div class="row">${plate(r.student.plate)} <span>MSV ${esc(r.student.id)}</span> <span>Vào lúc ${F.time(r.tIn)}</span></div>`, OK_MS);
   }
@@ -129,7 +129,7 @@
           <dt>Họ tên</dt><dd class="name">${esc(s.name)}</dd>
           <dt>MSV</dt><dd>${esc(s.id)}</dd>
           <dt>Biển số</dt><dd>${plate(s.plate)}</dd>
-          <dt>Vị trí</dt><dd>Khu ${esc(r.zone)} · Hàng ${esc(r.row)}</dd>
+          <dt>Khu gợi ý</dt><dd>Khu ${esc(r.zone)}</dd>
           <dt>Giờ vào</dt><dd>${F.time(r.tIn)} · ${F.date(r.tIn)}</dd>
           <dt>Đã gửi</dt><dd>${F.dur(Date.now() - r.tIn)}</dd>
           <dt>Thanh toán</dt><dd>${payHtml}</dd>
