@@ -8,7 +8,7 @@ Mọi lỗi trả `{ error: MÃ, message: 'câu tiếng Việt cho người dùn
 
 ## Đối tượng
 - **Me** (sinh viên): `{ id, name, plate, balance, passUntil (0 = không có), inside: null | { sessionId, zone, row, tIn }, fee, passPrice, passDays }`
-- **Zone**: `{ id: 'A'..'D', name, cap, used, free }`
+- **Zone**: `{ id: 'A'..'D', name, cap, used, free, other (xe không dùng app), app (xe dùng app đang trong khu) }`
 
 ## Công khai
 | | |
@@ -32,9 +32,10 @@ Mọi lỗi trả `{ error: MÃ, message: 'câu tiếng Việt cho người dùn
 | | |
 |---|---|
 | `POST /api/gate/in {code, photo?}` | `{ sessionId, student: Me, zone, row, tIn, photoIn }` · photo = dataURL `image/jpeg` (≤2 MB) · lỗi EXPIRED, INVALID, ALREADY_INSIDE, FULL |
-| `POST /api/gate/out {code}` | KIỂM TRA, chưa thu tiền: `{ sessionId, student, zone, row, tIn, photoIn, fee, pay: wallet|pass }` · lỗi EXPIRED, INVALID, NOT_INSIDE, INSUFFICIENT (kèm `student`) |
+| `POST /api/gate/out {code}` | KIỂM TRA, chưa thu tiền: `{ sessionId, student, zone, row, tIn, photoIn, fee, pay: wallet|pass }` · lỗi EXPIRED, INVALID, NOT_INSIDE, INSUFFICIENT (kèm `student, sessionId, photoIn, zone, row, tIn`) |
+| `POST /api/gate/hold {sessionId, note?}` | bảo vệ giữ xe vì không khớp ảnh → ghi nhật ký mức error → `{ ok: true }` |
 | `POST /api/gate/confirm {sessionId, cash?, photo?}` | bảo vệ bấm "Cho xe ra": thu tiền → `{ sessionId, student, zone, row, tIn, tOut, fee, pay }` · `cash: true` = thu tiền mặt (sự cố: mất điện thoại, ví không đủ) · ALREADY_OUT |
-| `GET /api/admin/stats` | `{ hourly: [{h, in, out}×24], count, revenue, cash, passSales, passRevenue, zones, insideCount }` (hôm nay) |
+| `GET /api/admin/stats` | `{ fee, passPrice, hourly: [{h, in, out}×24], count, revenue, cash, passSales, passRevenue, zones, insideCount }` (hôm nay) |
 | `GET /api/admin/inside` | `[{ sessionId, studentId, name, plate, zone, row, tIn, photoIn }]` |
 | `GET /api/admin/events` | `[{ id, t, level: info|warn|error, kind, studentId, message }]` 50 mới nhất |
 | `GET /api/admin/find?q=` | tìm theo MSV / tên / biển số: `[{ id, name, plate, inside }]` |

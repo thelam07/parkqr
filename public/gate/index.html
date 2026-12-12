@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trạm cổng · PTIT ParkQR</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="gate.css">
+</head>
+<body>
+
+<!-- Đăng nhập PIN -->
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <div class="brand big"><span class="logo">P</span> PTIT ParkQR</div>
+    <h1>Trạm cổng</h1>
+    <label for="pin">Mã PIN bảo vệ</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" required>
+    <p class="hint">PIN mẫu: 2468</p>
+    <p id="loginErr" class="err" role="alert"></p>
+    <button class="btn primary xl" type="submit">Đăng nhập</button>
+  </form>
+</section>
+
+<!-- Chọn chế độ cổng lần đầu -->
+<section id="pick" class="pick" hidden>
+  <h1>Chọn chế độ cho cổng này</h1>
+  <div class="pick-row">
+    <button class="pick-btn in" data-mode="in"><b>VÀO</b><span>Quét mã · chụp ảnh xe · cấp chỗ</span></button>
+    <button class="pick-btn out" data-mode="out"><b>RA</b><span>Quét mã · đối chiếu ảnh · thu phí</span></button>
+  </div>
+</section>
+
+<!-- Màn hình chính -->
+<main id="main" class="main" hidden>
+  <header class="bar">
+    <div class="brand"><span class="logo">P</span> Trạm cổng</div>
+    <div class="modes" role="group" aria-label="Chế độ cổng">
+      <button data-mode="in" class="mode in">CỔNG VÀO</button>
+      <button data-mode="out" class="mode out">CỔNG RA</button>
+    </div>
+    <div class="free"><small>Chỗ trống</small><b id="free">–</b></div>
+    <div class="clock" id="clock">--:--</div>
+    <button id="logout" class="btn ghost sm" title="Đăng xuất">Thoát</button>
+  </header>
+
+  <div class="grid">
+    <!-- Cột trái: camera + dự phòng -->
+    <section class="cam-col">
+      <div class="cam-box">
+        <div id="reader"></div>
+        <div id="camMsg" class="cam-msg" hidden></div>
+      </div>
+      <div class="cam-ctl">
+        <select id="camSel" aria-label="Chọn camera"></select>
+        <button id="camRetry" class="btn ghost sm" type="button">Bật lại camera</button>
+      </div>
+      <form id="manual" class="manual">
+        <input id="code" placeholder="Nhập / dán mã QR (PQ1.…)" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">Gửi</button>
+        <label class="btn ghost file">Quét ảnh<input id="file" type="file" accept="image/*" hidden></label>
+      </form>
+      <div id="qrFile" hidden></div>
+    </section>
+
+    <!-- Cột phải: trạng thái / kết quả -->
+    <section class="side">
+      <div id="panel" class="panel wait" aria-live="assertive"></div>
+      <div class="events">
+        <h2>Sự kiện gần nhất</h2>
+        <ul id="events"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared/api.js"></script>
+<script src="/vendor/html5-qrcode.min.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>

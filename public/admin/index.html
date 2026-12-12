@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Quản lý bãi xe · PTIT ParkQR</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Đăng nhập bằng PIN -->
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="login-card" autocomplete="off">
+    <h1>PTIT ParkQR</h1>
+    <p class="sub">Trang quản lý bãi xe</p>
+    <label for="pin">Mã PIN tổ bảo vệ</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" required autofocus>
+    <p class="hint">PIN mẫu: 2468</p>
+    <p id="loginErr" class="err" role="alert"></p>
+    <button class="btn primary big" type="submit">Đăng nhập</button>
+  </form>
+</main>
+
+<!-- Dashboard -->
+<div id="dash" hidden>
+  <header class="bar">
+    <div class="brand"><b>PTIT ParkQR</b> <span>Quản lý bãi xe</span></div>
+    <div class="bar-r">
+      <span id="live" class="live" title="Kết nối realtime">Mất kết nối</span>
+      <span id="clock" class="clock"></span>
+      <button id="logout" class="btn ghost" type="button">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" aria-label="Số liệu hôm nay">
+      <div class="kpi"><span>Xe đang trong bãi</span><b id="kInside">–</b><small>dùng app ParkQR</small></div>
+      <div class="kpi"><span>Lượt vào hôm nay</span><b id="kCount">–</b><small id="kOut">&nbsp;</small></div>
+      <div class="kpi"><span>Doanh thu ví</span><b id="kRev">–</b><small>trừ tự động khi ra</small></div>
+      <div class="kpi"><span>Tiền mặt thu tay</span><b id="kCash">–</b><small>xử lý sự cố</small></div>
+      <div class="kpi"><span>Vé tháng bán</span><b id="kPass">–</b><small id="kPassRev">&nbsp;</small></div>
+    </section>
+
+    <div class="cols">
+      <div class="col">
+        <section class="card">
+          <div class="card-h">
+            <h2>Chỗ trống từng khu</h2>
+            <label class="switch"><input id="sim" type="checkbox"><span></span>Mô phỏng xe khác ra vào</label>
+          </div>
+          <div id="zones" class="zones"></div>
+          <p class="note">Ô “Xe không dùng app”: số xe gửi bằng vé giấy cũ hoặc chưa cài app trong khu — bảo vệ ước lượng và chỉnh tay để số chỗ trống sát thực tế.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-h">
+            <h2>Lượt vào / ra theo giờ hôm nay</h2>
+            <div class="legend"><i class="lg-in"></i>Vào <i class="lg-out"></i>Ra</div>
+          </div>
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-h">
+            <h2>Xe đang trong bãi <span id="insideN" class="pill">0</span></h2>
+            <input id="filter" class="filter" type="search" placeholder="Lọc nhanh: tên, MSV, biển số, khu…" aria-label="Lọc danh sách xe">
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Ảnh vào</th><th>Sinh viên</th><th>Biển số</th><th>Vị trí</th><th>Giờ vào</th><th>Đã gửi</th></tr></thead>
+              <tbody id="insideBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="col side">
+        <section class="card">
+          <h2>Xử lý sự cố</h2>
+          <p class="note">SV mất/hết pin điện thoại hoặc ví không đủ tiền: tìm xe rồi cho ra, thu tiền mặt.</p>
+          <form id="findForm" class="find">
+            <input id="q" type="search" placeholder="MSV, tên hoặc biển số" aria-label="Tìm sinh viên" required>
+            <button class="btn primary" type="submit">Tìm</button>
+          </form>
+          <div id="found" class="found"></div>
+        </section>
+
+        <section class="card">
+          <h2>Nhật ký sự kiện</h2>
+          <ol id="events" class="events"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Xem ảnh lớn -->
+<dialog id="photoDlg" class="dlg photo">
+  <form method="dialog"><button class="x" aria-label="Đóng">×</button></form>
+  <img id="photoBig" alt="">
+  <p id="photoCap"></p>
+</dialog>
+
+<!-- Xác nhận cho ra bằng tiền mặt -->
+<dialog id="cashDlg" class="dlg">
+  <h2>Cho xe ra – thu tiền mặt</h2>
+  <div id="cashInfo"></div>
+  <p class="err" id="cashErr" role="alert"></p>
+  <div class="dlg-btns">
+    <button id="cashCancel" class="btn ghost" type="button">Huỷ</button>
+    <button id="cashOk" class="btn warn" type="button">Đã thu 3.000đ – Cho ra</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared/api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

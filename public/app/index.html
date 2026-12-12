@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PTIT ParkQR</title>
+<meta name="description" content="Gửi xe máy bằng mã QR cho sinh viên PTIT">
+<meta name="theme-color" content="#124b5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ParkQR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Màn đăng nhập -->
+<section class="login" id="login" hidden>
+  <div class="login-in">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg></div>
+    <h1>PTIT ParkQR</h1>
+    <p class="login-sub">Gửi xe máy bằng mã QR</p>
+    <form id="loginForm" class="card" novalidate>
+      <label for="lid">Mã sinh viên</label>
+      <input id="lid" name="id" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="B25DCCC000" required>
+      <label for="lpw">Mật khẩu</label>
+      <input id="lpw" name="password" type="password" autocomplete="current-password" required>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn" id="lbtn" type="submit">Đăng nhập</button>
+      <p class="muted center hint">Tài khoản mẫu: B25DCCC000 / 123456</p>
+    </form>
+  </div>
+</section>
+
+<!-- Ứng dụng chính -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <h1 id="vtitle">PTIT ParkQR</h1>
+    <span class="net" id="net" hidden title="Mất kết nối realtime">Mất kết nối</span>
+    <button class="icon-btn" data-act="logout" aria-label="Đăng xuất" title="Đăng xuất"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </header>
+  <main class="view" id="view" aria-live="polite"></main>
+  <nav class="tabs" id="tabs" aria-label="Chuyển màn hình"></nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="ov" hidden></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared/api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

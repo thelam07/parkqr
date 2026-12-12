@@ -32,7 +32,7 @@ export function event(level, kind, studentId, message) {
 export function zones() {
   return q.zones.all().map(z => {
     const used = Math.min(z.cap, z.other + z.app);
-    return { id: z.id, name: z.name, cap: z.cap, used, free: z.cap - used };
+    return { id: z.id, name: z.name, cap: z.cap, used, free: z.cap - used, other: z.other, app: z.app };
   });
 }
 export function student(id) {
@@ -114,7 +114,7 @@ export function scanOut(code) {
   const st = student(s.id);
   const pay = st.passUntil ? 'pass' : 'wallet';
   if (pay === 'wallet' && st.balance < FEE)
-    throw new AppError('INSUFFICIENT', `Ví còn ${st.balance.toLocaleString('vi-VN')}đ, không đủ ${FEE.toLocaleString('vi-VN')}đ. Nạp thêm trong app rồi quét lại.`, 400, { student: st });
+    throw new AppError('INSUFFICIENT', `Ví còn ${st.balance.toLocaleString('vi-VN')}đ, không đủ ${FEE.toLocaleString('vi-VN')}đ. Nạp thêm trong app rồi quét lại.`, 400, { student: st, sessionId: open.id, photoIn: open.photo_in, zone: open.zone, row: open.row_no, tIn: open.t_in });
   return { sessionId: open.id, student: st, zone: open.zone, row: open.row_no, tIn: open.t_in, photoIn: open.photo_in, fee: pay === 'pass' ? 0 : FEE, pay };
 }
 
@@ -153,7 +153,7 @@ export function stats(dayStart = new Date().setHours(0, 0, 0, 0)) {
     }
   }
   const passSales = db.prepare("SELECT COUNT(*) n FROM tx WHERE kind = 'pass' AND t >= ?").get(dayStart).n;
-  return { hourly, count, revenue, cash, passSales, passRevenue: passSales * PASS_PRICE, zones: zones(), insideCount: inside().length };
+  return { fee: FEE, passPrice: PASS_PRICE, hourly, count, revenue, cash, passSales, passRevenue: passSales * PASS_PRICE, zones: zones(), insideCount: inside().length };
 }
 export const events = (limit = 50) => db.prepare('SELECT id, t, level, kind, student_id AS studentId, message FROM events ORDER BY id DESC LIMIT ?').all(limit);
 export function findStudents(term) {

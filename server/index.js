@@ -106,6 +106,13 @@ export function createApp() {
     log(r.pay === 'cash' ? 'warn' : 'info', r.pay === 'cash' ? 'manual_out' : 'scan_out', r.student.id, `${r.student.name} ra khỏi bãi (${how})`);
     return r;
   }));
+  app.post('/api/gate/hold', G, wrap(req => {   // bảo vệ thấy xe không khớp ảnh → giữ xe, ghi nhật ký
+    const ses = db.prepare('SELECT s.id, s.student_id, st.name, st.plate FROM sessions s JOIN students st ON st.id = s.student_id WHERE s.id = ?').get(+req.body?.sessionId);
+    if (!ses) throw new P.AppError('NO_SESSION', 'Không tìm thấy lượt gửi', 404);
+    const note = String(req.body?.note || '').slice(0, 200);
+    log('error', 'hold', ses.student_id, `Giữ xe ${ses.plate} của ${ses.name}: không khớp ảnh lúc vào${note ? ' – ' + note : ''}`);
+    return { ok: true };
+  }));
   app.get('/api/admin/stats', G, wrap(() => P.stats()));
   app.get('/api/admin/inside', G, wrap(() => P.inside()));
   app.get('/api/admin/events', G, wrap(() => P.events()));
