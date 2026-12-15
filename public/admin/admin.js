@@ -89,7 +89,7 @@ function renderZones() {
       box.append(el);
     }
     const pct = z.cap ? Math.round(z.used / z.cap * 100) : 100;
-    el.className = 'zone ' + (pct >= 95 ? 'lv-bad' : pct >= 80 ? 'lv-warn' : 'lv-ok');
+    el.className = 'zone lv-' + PQ.lvl(z);
     el.querySelector('.meta').textContent = `${z.used}/${z.cap} xe · ${pct}%`;
     el.querySelector('.free').innerHTML = `${+z.free}<small>chỗ trống</small>`;
     el.querySelector('.meter i').style.width = pct + '%';

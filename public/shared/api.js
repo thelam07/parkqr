@@ -45,5 +45,7 @@ window.PQ = (() => {
       photo: name => name ? `/api/photos/${encodeURIComponent(name)}?token=${encodeURIComponent(token)}` : '',
     };
   }
-  return { client, fmt, esc, zn };
+  // mức chỗ trống dùng chung: hết chỗ = đỏ, còn dưới 10% = cam
+  const lvl = z => z.free <= 0 ? 'bad' : z.free < (z.cap || 0) * 0.1 ? 'warn' : 'ok';
+  return { client, fmt, esc, zn, lvl };
 })();

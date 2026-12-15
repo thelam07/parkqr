@@ -101,7 +101,7 @@
   }
 
   /* ---------- tab Chỗ trống ---------- */
-  const lvl = n => n > 10 ? 'ok' : n > 0 ? 'warn' : 'bad';
+  const lvl = z => PQ.lvl(z);
   const freeTxt = n => n > 0 ? n + ' chỗ' : 'Đầy';
   // sơ đồ minh họa: nhà xe 3 tầng (trái) + bãi cạnh thư viện (phải), đường chính dọc ở giữa, cổng ở dưới
   const BOX = { T3: [16, 16, 128, 56], T2: [16, 80, 128, 56], T1: [16, 144, 128, 56], TV: [176, 16, 128, 120] };
@@ -121,7 +121,7 @@
       '<rect x="176" y="146" width="128" height="40" rx="8" fill="var(--line)"/><text x="240" y="171" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--muted)">Thư viện</text>' +
       S.zones.filter(z => BOX[z.id]).map(z => {
         const [x, y, w, h] = BOX[z.id];
-        return '<g class="sp-z ' + lvl(z.free) + (z.id === S.sel ? ' on' : '') + '" data-act="pickZone" data-arg="' + esc(z.id) + '">' +
+        return '<g class="sp-z ' + lvl(z) + (z.id === S.sel ? ' on' : '') + '" data-act="pickZone" data-arg="' + esc(z.id) + '">' +
           '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>' +
           '<text x="' + (x + 12) + '" y="' + (y + 23) + '" font-size="15" font-weight="800">' + esc(z.name) + '</text>' +
           '<text x="' + (x + 12) + '" y="' + (y + 43) + '" font-size="13" font-weight="600">' + freeTxt(z.free) + '</text></g>';
@@ -137,7 +137,7 @@
     const best = [...S.zones].sort((a, b) => b.free - a.free)[0], sel = zoneOf(S.sel);
     const mine = S.me.inside?.zone;
     const cards = S.zones.map(z => {
-      const l = lvl(z.free);
+      const l = lvl(z);
       return '<button class="card sp-card" data-act="pickZone" data-arg="' + esc(z.id) + '" aria-pressed="' + (z.id === S.sel) + '">' +
         '<div class="row"><span class="sp-name">' + esc(z.name) + (z.id === best.id && z.free > 0 ? '<span class="sp-here">Còn nhiều chỗ nhất</span>' : '') +
         '</span><span class="sp-free ' + l + '">' + freeTxt(z.free) + '</span></div>' +
