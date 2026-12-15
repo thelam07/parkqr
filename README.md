@@ -1,6 +1,6 @@
 # PTIT ParkQR
 
-Gửi xe máy bằng mã QR cho sinh viên Học viện: không vé giấy, không tiền mặt, biết trước chỗ trống.
+Gửi xe máy bằng mã QR cho sinh viên Học viện: không cần vé thẻ, không tiền mặt, biết trước chỗ trống.
 Bản chạy local để demo (Node.js + Express + SQLite + Socket.IO). Thanh toán là **giả lập**.
 
 ## Chạy
@@ -19,14 +19,14 @@ Tài khoản mẫu: `B25DCCC000` … `B25DCCC003`, mật khẩu `123456` (B25DCC
 
 ## Kịch bản demo
 1. Điện thoại đăng nhập app → tab **Mã QR**.
-2. Laptop mở **Trạm cổng** chế độ VÀO, đưa mã vào webcam → cổng báo "Mời vào · Gợi ý: Khu D" (chỉ gợi ý khu, không gán chỗ), điện thoại tự hiện "Đã gửi xe".
+2. Laptop mở **Trạm cổng** chế độ VÀO, đưa mã vào webcam → cổng báo "Mời vào · Gợi ý: Bãi thư viện" (chỉ gợi ý khu, không gán chỗ), điện thoại tự hiện "Đã gửi xe".
 3. Tab **Chỗ trống** trên điện thoại: số chỗ đổi ngay; bật "Mô phỏng" ở trang quản lý để thấy số liệu chạy.
 4. Cổng chế độ RA, quét lại → bảo vệ so ảnh lúc vào với xe thật → "Cho xe ra" → ví tự trừ 3.000đ, điện thoại báo "Tạm biệt".
 5. Thử sự cố: SV `B25DCCC003` ví không đủ → cổng từ chối → bảo vệ thu tiền mặt.
 
 ## Cách hoạt động
 - **Mã QR động chống gửi hộ:** `PQ1.<MSV>.<chu kỳ 30 s>.<HMAC-SHA256>`. Khoá bí mật chỉ ở máy chủ (`data/secret.key`); mã đổi mỗi 30 giây, hết hạn sau tối đa 60 giây, sửa MSV thì sai chữ ký. Ảnh chụp màn hình gửi cho người khác sẽ không dùng được lâu.
-- **Chọn khu:** khi vào, hệ thống chỉ định khu còn nhiều chỗ nhất và ghi nhớ khu/hàng.
+- **Gợi ý khu:** bãi gồm nhà xe 3 tầng + bãi cạnh thư viện (~2.100 chỗ, ước lượng); khi vào, hệ thống gợi ý nơi còn nhiều chỗ nhất, sinh viên tự chọn chỗ để.
 - **Camera ở cổng:** đọc QR và chụp ảnh xe lúc vào; lúc ra bảo vệ đối chiếu ảnh.
 - **Thanh toán:** quét ra mới trừ tiền (sau khi bảo vệ xác nhận). Vé tháng: không trừ tiền mỗi lượt.
 - **Realtime:** Socket.IO đẩy số chỗ trống cho mọi người, đẩy "đã gửi / đã ra" tới đúng điện thoại của sinh viên.

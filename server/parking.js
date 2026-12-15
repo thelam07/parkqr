@@ -29,6 +29,7 @@ export function event(level, kind, studentId, message) {
 }
 
 /* ---------- đọc ---------- */
+export const zoneName = id => (db.prepare('SELECT name FROM zones WHERE id = ?').get(id) || {}).name || id;
 export function zones() {
   return q.zones.all().map(z => {
     const used = Math.min(z.cap, z.other + z.app);
@@ -128,7 +129,7 @@ export const confirmOut = tx((sessionId, { cash = false, photo } = {}) => {
   if (pay === 'wallet') {
     if (st.balance < FEE) throw new AppError('INSUFFICIENT', 'Ví không đủ tiền.');
     q.setBalance.run(-FEE, st.id);
-    q.addTx.run(st.id, Date.now(), 'fee', -FEE, `Gửi xe Khu ${ses.zone}`);
+    q.addTx.run(st.id, Date.now(), 'fee', -FEE, `Gửi xe · ${zoneName(ses.zone)}`);
   }
   const t = Date.now();
   const file = savePhoto(photo, `${ses.id}-out.jpg`);

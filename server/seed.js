@@ -9,7 +9,8 @@ export const DEMO_STUDENTS = [
   ['B25DCCC002', 'Lê Minh Châu', '30F5-111.22', 0],
   ['B25DCCC003', 'Phạm Quốc Dũng', '29B2-987.65', 2000],
 ];
-const ZONES = [['A', 'Khu A', 120, 108], ['B', 'Khu B', 80, 77], ['C', 'Khu C', 100, 100], ['D', 'Khu D', 90, 50]];
+// Nhà xe 3 tầng + bãi riêng cạnh thư viện, tổng ~2.100 chỗ (ước lượng)
+const ZONES = [['T1', 'Tầng 1', 600, 520], ['T2', 'Tầng 2', 600, 594], ['T3', 'Tầng 3', 500, 500], ['TV', 'Bãi thư viện', 400, 250]];
 
 export function seed({ reset = false } = {}) {
   if (reset) db.exec('DELETE FROM events; DELETE FROM tx; DELETE FROM sessions; DELETE FROM students; DELETE FROM zones;');

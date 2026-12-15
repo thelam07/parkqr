@@ -103,31 +103,30 @@
   /* ---------- tab Chỗ trống ---------- */
   const lvl = n => n > 10 ? 'ok' : n > 0 ? 'warn' : 'bad';
   const freeTxt = n => n > 0 ? n + ' chỗ' : 'Đầy';
-  // sơ đồ minh họa: viewBox 320x250, đường chính dọc ở giữa, cổng ở dưới
-  const BOX = { A: [16, 16], B: [176, 16], C: [16, 104], D: [176, 104] }, W = 128, H = 72;
-  const PATH = { A: 'M160 226V52H144', B: 'M160 226V52H176', C: 'M160 226V140H144', D: 'M160 226V140H176' };
+  // sơ đồ minh họa: nhà xe 3 tầng (trái) + bãi cạnh thư viện (phải), đường chính dọc ở giữa, cổng ở dưới
+  const BOX = { T3: [16, 16, 128, 56], T2: [16, 80, 128, 56], T1: [16, 144, 128, 56], TV: [176, 16, 128, 120] };
+  const PATH = { T1: 'M160 226V172H144', T2: 'M160 226V108H144', T3: 'M160 226V44H144', TV: 'M160 226V76H176' };
   const DIR = {
-    A: 'Từ cổng đi thẳng qua Khu C khoảng 60 m, rẽ trái vào Khu A.',
-    B: 'Từ cổng đi thẳng qua Khu D khoảng 60 m, rẽ phải vào Khu B.',
-    C: 'Từ cổng đi thẳng khoảng 30 m, rẽ trái vào Khu C.',
-    D: 'Từ cổng đi thẳng khoảng 30 m, rẽ phải vào Khu D.',
+    T1: 'Nhà xe bên trái cổng: vào thẳng tầng 1.',
+    T2: 'Nhà xe bên trái cổng: theo dốc lên tầng 2.',
+    T3: 'Nhà xe bên trái cổng: theo dốc lên tầng 3.',
+    TV: 'Từ cổng đi thẳng, bãi nằm ngay cạnh thư viện.',
   };
   const zoneOf = id => S.zones.find(z => z.id === id);
 
   function map() {
-    const car = S.me.inside && BOX[S.me.inside.zone];
-    return '<svg viewBox="0 0 320 250" role="img" aria-label="Sơ đồ bãi xe, đường từ cổng tới Khu ' + esc(S.sel) + '">' +
+    return '<svg viewBox="0 0 320 250" role="img" aria-label="Sơ đồ bãi xe, đường từ cổng tới ' + esc(PQ.zn(S.sel)) + '">' +
       '<rect x="146" y="10" width="28" height="222" rx="4" fill="var(--line)"/>' +
+      '<text x="80" y="214" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--muted)">NHÀ XE 3 TẦNG</text>' +
+      '<rect x="176" y="146" width="128" height="40" rx="8" fill="var(--line)"/><text x="240" y="171" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--muted)">Thư viện</text>' +
       S.zones.filter(z => BOX[z.id]).map(z => {
-        const [x, y] = BOX[z.id];
+        const [x, y, w, h] = BOX[z.id];
         return '<g class="sp-z ' + lvl(z.free) + (z.id === S.sel ? ' on' : '') + '" data-act="pickZone" data-arg="' + esc(z.id) + '">' +
-          '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="10"/>' +
-          '<text x="' + (x + 12) + '" y="' + (y + 28) + '" font-size="17" font-weight="800">Khu ' + esc(z.id) + '</text>' +
-          '<text x="' + (x + 12) + '" y="' + (y + 52) + '" font-size="14" font-weight="600">' + freeTxt(z.free) + '</text></g>';
+          '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>' +
+          '<text x="' + (x + 12) + '" y="' + (y + 23) + '" font-size="15" font-weight="800">' + esc(z.name) + '</text>' +
+          '<text x="' + (x + 12) + '" y="' + (y + 43) + '" font-size="13" font-weight="600">' + freeTxt(z.free) + '</text></g>';
       }).join('') +
       (PATH[S.sel] ? '<path d="' + PATH[S.sel] + '" fill="none" stroke="var(--orange)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>' : '') +
-      (car ? '<g class="sp-car' + (S.me.inside.zone === S.sel ? ' on' : '') + '"><circle cx="' + (car[0] + W - 20) + '" cy="' + (car[1] + 22) + '" r="9" fill="var(--orange)" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + (car[0] + W - 8) + '" y="' + (car[1] + H - 8) + '" font-size="11" font-weight="700" text-anchor="end">Xe của bạn</text></g>' : '') +
       '<rect x="128" y="226" width="64" height="20" rx="6" fill="var(--teal)"/>' +
       '<text x="160" y="241" font-size="12" font-weight="700" text-anchor="middle" style="fill:#fff">Cổng</text></svg>';
   }
@@ -140,7 +139,7 @@
     const cards = S.zones.map(z => {
       const l = lvl(z.free);
       return '<button class="card sp-card" data-act="pickZone" data-arg="' + esc(z.id) + '" aria-pressed="' + (z.id === S.sel) + '">' +
-        '<div class="row"><span class="sp-name">Khu ' + esc(z.id) + (z.id === best.id && z.free > 0 ? '<span class="sp-here">Còn nhiều chỗ nhất</span>' : '') +
+        '<div class="row"><span class="sp-name">' + esc(z.name) + (z.id === best.id && z.free > 0 ? '<span class="sp-here">Còn nhiều chỗ nhất</span>' : '') +
         '</span><span class="sp-free ' + l + '">' + freeTxt(z.free) + '</span></div>' +
         '<div class="bar"><i style="width:' + Math.min(100, z.used / (z.cap || 1) * 100).toFixed(1) + '%;background:var(--' + l + ')"></i></div>' +
         '<div class="muted" style="margin-top:4px">' + z.used + '/' + z.cap + ' xe đang gửi</div></button>';
@@ -149,8 +148,8 @@
       (S.online ? 'Cập nhật theo thời gian thực' : 'Đang kết nối lại…') + ' · ' + f.time(S.zonesAt || Date.now()) + '</p>' +
       cards +
       '<div class="card sp-map"><div class="muted">Sơ đồ minh họa · chạm vào khu để xem đường đi</div>' + map() +
-      '<p class="sp-dir">' + '' + esc(DIR[S.sel] || 'Từ cổng đi theo biển chỉ dẫn tới Khu ' + S.sel + '.') + '</p></div>' +
-      (sel && sel.free <= 0 && best.id !== S.sel ? '<p class="muted">Khu ' + esc(S.sel) + ' đã đầy, khu còn nhiều chỗ nhất: <b>Khu ' + esc(best.id) + '</b> (' + best.free + ' chỗ)</p>' : '');
+      '<p class="sp-dir">' + '' + esc(DIR[S.sel] || 'Từ cổng đi theo biển chỉ dẫn tới ' + PQ.zn(S.sel) + '.') + '</p></div>' +
+      (sel && sel.free <= 0 && best.id !== S.sel ? '<p class="muted">' + esc(PQ.zn(S.sel)) + ' đã đầy, còn nhiều chỗ nhất: <b>' + esc(best.name) + '</b> (' + best.free + ' chỗ)</p>' : '');
   }
 
   /* ---------- tab Ví ---------- */
@@ -184,7 +183,7 @@
     return (i ? '<div class="card tint"><b>Đang gửi</b> · vào lúc ' + f.time(i.tIn) + '</div>' : '') +
       '<div class="hs-sum"><div class="card"><span class="muted">Lượt gửi 30 ngày</span><b>' + n30 + '</b></div><div class="card"><span class="muted">Tổng đã trả</span><b>' + f.money(paid) + '</b></div></div>' +
       '<div class="card">' + (rows ? '<ul class="list">' + rows + '</ul>' : '<p class="muted">Chưa có lượt gửi xe nào.</p>') + '</div>' +
-      '<p class="muted center">Không còn vé giấy: mọi lượt gửi đều lưu trong app.</p>' +
+      '<p class="muted center">Không cần vé thẻ: mọi lượt gửi đều lưu trong app.</p>' +
       '<button class="btn ghost" data-act="logout">Đăng xuất (' + esc(S.me.id) + ')</button>';
   }
 
@@ -246,7 +245,7 @@
         S.sel = d.zone;
         navigator.vibrate?.([80, 60, 80]);
         flash({ kind: 'ok', title: 'Đã gửi xe', big: 'Vào lúc ' + f.time(d.tIn),
-          lines: ['<span class="hint">Gợi ý: <b>Khu ' + esc(d.zone) + '</b> đang còn nhiều chỗ nhất.<br>Bạn để xe ở khu nào còn chỗ cũng được.</span>', 'Không cần giữ vé giấy.'],
+          lines: ['<span class="hint">Gợi ý: <b>' + esc(PQ.zn(d.zone)) + '</b> đang còn nhiều chỗ nhất.<br>Bạn để xe ở khu nào còn chỗ cũng được.</span>', 'Không cần giữ vé thẻ.'],
           btn: { label: 'Xem chỗ trống', act: 'goSpots' } });
       } else if (d.type === 'out') {
         navigator.vibrate?.(120);

@@ -116,6 +116,6 @@ test('quản lý: thống kê, xe trong bãi, tìm SV, nhật ký, chỉnh khu',
   assert.equal((await call('GET', '/api/admin/find?q=29X1', null, staff)).body[0].id, 'B25DCCC000');
   const ev = (await call('GET', '/api/admin/events', null, staff)).body;
   assert.ok(ev.some(e => e.kind === 'scan_in') && ev.some(e => e.kind === 'reject'));
-  const z = (await call('POST', '/api/admin/zones/C', { other: 10 }, staff)).body.find(z => z.id === 'C');
+  const z = (await call('POST', '/api/admin/zones/T3', { other: 10 }, staff)).body.find(z => z.id === 'T3');
   assert.equal(z.used, 10);
 });

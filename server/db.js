@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS zones (
   id    TEXT PRIMARY KEY,                -- A, B, C, D
   name  TEXT NOT NULL,
   cap   INTEGER NOT NULL,
-  other INTEGER NOT NULL DEFAULT 0       -- xe không dùng app (vé giấy cũ, ước lượng) đang chiếm chỗ
+  other INTEGER NOT NULL DEFAULT 0       -- xe không dùng app (vé thẻ, ước lượng) đang chiếm chỗ
 );
 CREATE TABLE IF NOT EXISTS sessions (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,

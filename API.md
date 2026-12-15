@@ -10,7 +10,7 @@ Mọi lỗi trả `{ error: MÃ, message: 'câu tiếng Việt cho người dùn
 - **Me** (sinh viên): `{ id, name, plate, balance, passUntil (0 = không có), inside: null | { sessionId, zone, row, tIn }, fee, passPrice, passDays }`
 
 > `zone` là **khu được gợi ý** lúc vào (khu còn nhiều chỗ nhất); hệ thống không gán chỗ cụ thể. `row` luôn = 0 (giữ để tương thích).
-- **Zone**: `{ id: 'A'..'D', name, cap, used, free, other (xe không dùng app), app (xe dùng app đang trong khu) }`
+- **Zone**: `{ id: 'T1' | 'T2' | 'T3' | 'TV', name: 'Tầng 1'… 'Bãi thư viện', cap, used, free, other (xe không dùng app), app (xe dùng app đang trong khu) }`
 
 ## Công khai
 | | |

@@ -10,6 +10,10 @@ window.PQ = (() => {
     pay: p => ({ wallet: 'Ví ParkQR', pass: 'Vé tháng', cash: 'Tiền mặt' }[p] || p || ''),
   };
   // escape mọi dữ liệu từ máy chủ trước khi ghép vào HTML
+  // tên khu: Tầng 1/2/3, Bãi thư viện (lấy từ /api/zones, có sẵn mặc định)
+  const ZN = { T1: 'Tầng 1', T2: 'Tầng 2', T3: 'Tầng 3', TV: 'Bãi thư viện' };
+  fetch('/api/zones').then(r => r.json()).then(zs => zs.forEach(z => { ZN[z.id] = z.name; })).catch(() => {});
+  const zn = id => ZN[id] || ('Khu ' + id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function client(role) {
@@ -41,5 +45,5 @@ window.PQ = (() => {
       photo: name => name ? `/api/photos/${encodeURIComponent(name)}?token=${encodeURIComponent(token)}` : '',
     };
   }
-  return { client, fmt, esc };
+  return { client, fmt, esc, zn };
 })();
